@@ -1,0 +1,58 @@
+{
+  "dataset": "PhysioNet EEGMAT v1.0.0",
+  "condition_segment_seconds": 60,
+  "condition_segment_start_sample": 0,
+  "fs_hz": 500,
+  "primary_channels": [
+    "Cz",
+    "Pz",
+    "P3",
+    "P4"
+  ],
+  "index_window_seconds": 40,
+  "index_step_seconds": 2,
+  "window_starts_seconds": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "band_ranges_hz": {
+    "theta": [
+      4,
+      8
+    ],
+    "alpha": [
+      8,
+      13
+    ],
+    "beta": [
+      13,
+      22
+    ]
+  },
+  "index": "beta_power / (alpha_power + theta_power)",
+  "spatial_aggregation": "combine band powers across four sites before calculating ratio",
+  "participant_condition_summary_recommended": "mean of window indices",
+  "independent_unit": "participant",
+  "optional_sensitivity_analysis": {
+    "file": "eeg_rest_middle_primary.npz",
+    "rule": "centered 60-second segment of each resting file; unchanged task",
+    "paired_same_participants": true,
+    "status": "prepared, engagement index not calculated"
+  },
+  "band_boundary_and_psd_estimator": "to be explicitly defined in Part 2",
+  "sources": {
+    "dataset": "https://doi.org/10.3390/data4010014",
+    "ratio": "https://doi.org/10.1016/0301-0511(95)05116-3",
+    "sites_and_window": "https://ntrs.nasa.gov/citations/20010067614",
+    "band_ranges_followup": "https://ntrs.nasa.gov/citations/19960003237"
+  }
+}

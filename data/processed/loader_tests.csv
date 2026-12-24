@@ -1,0 +1,11 @@
+test,status,detail
+zero duration,PASS,window_seconds must be a positive integer.
+negative duration,PASS,window_seconds must be a positive integer.
+non-integer duration,PASS,window_seconds must be a positive integer.
+NaN duration,PASS,window_seconds must be a positive integer.
+boolean duration,PASS,window_seconds must be a positive integer.
+negative start,PASS,start_sample must be a non-negative integer.
+non-integer start,PASS,start_sample must be a non-negative integer.
+window beyond recording,PASS,Recording too short for requested window: Subject00_1.edf
+start beyond recording,PASS,Recording too short for requested window: Subject00_1.edf
+valid nonzero start,PASS,One-second window equals directly read EDF samples.

@@ -1,0 +1,3 @@
+subject,condition,channel,mean_uV,std_uV,peak_to_peak_uV,max_abs_uV,flat_window,flat_1s_epochs,large_amplitude_flag
+Subject01,task,O2,-0.015926597864506765,45.33603756167842,785.6903,582.731,False,0,True
+Subject14,task,F7,-0.03643551013414593,24.194688346644874,377.60864,223.366,False,0,True
