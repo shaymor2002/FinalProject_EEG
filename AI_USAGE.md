@@ -63,3 +63,13 @@ All code cells were executed successfully in sequence in a Python environment. T
 
 ## Additional review
 ChatGPT added a standalone handoff validator and methodological defense notes. The validator was executed against the packaged arrays; it did not rerun the raw EDF download or the notebook in the student environment.
+
+## Part 2 - Signal Processing and Engagement Index
+
+ChatGPT assisted in designing and implementing the Part 2 notebook, including FFT-based spectral estimation, band-power calculations, engagement-index computation, synthetic-signal validation, visualizations, and sensitivity analyses.
+
+The implementation followed the predefined Part 1 analysis plan. ChatGPT generated substantial portions of the code and methodological documentation.
+
+All 17 synthetic validation checks passed. The calculations were also independently checked against a reference PSD implementation. The complete notebook was rerun locally in VS Code using Python 3.12.10, and all 17 validation checks passed again. The final output contained 36 paired participant records.
+
+Part 2 does not perform inferential statistical tests, group comparisons, or classification.
