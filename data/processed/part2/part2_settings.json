@@ -1,0 +1,67 @@
+{
+  "dataset": "PhysioNet EEGMAT v1.0.0",
+  "primary_channels": [
+    "Cz",
+    "Pz",
+    "P3",
+    "P4"
+  ],
+  "sampling_rate_hz": 500,
+  "analysis_segment_seconds": 60,
+  "window_seconds": 40,
+  "step_seconds": 2,
+  "window_starts_seconds": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    20.0
+  ],
+  "frequency_bin_spacing_hz": 0.025,
+  "band_ranges_hz": {
+    "theta": [
+      4,
+      8
+    ],
+    "alpha": [
+      8,
+      13
+    ],
+    "beta": [
+      13,
+      22
+    ]
+  },
+  "band_boundary_rule": "low <= f < high for every band",
+  "psd_estimator": "one-sided mean-centered Hann-tapered periodogram with NumPy rfft",
+  "psd_units": "uV^2/Hz",
+  "band_power_units": "uV^2 (sum of PSD bins times bin spacing)",
+  "spatial_aggregation": "sum band powers across selected sites before calculating ratio",
+  "index": "beta_power / (alpha_power + theta_power)",
+  "participant_condition_summary": "arithmetic mean of window indices",
+  "independent_unit": "participant",
+  "sensitivity_scenarios": [
+    "windows_20s",
+    "window_60s",
+    "channels_all_19",
+    "channels_17_without_F7_O2",
+    "centered_rest"
+  ],
+  "excluded_channels_in_17_channel_variant": [
+    "F7",
+    "O2"
+  ],
+  "n_participants": 36,
+  "n_primary_windows": 792,
+  "n_participant_condition_rows": 72,
+  "python_version": "3.12.10",
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.2.3",
+  "matplotlib_version": "3.10.8"
+}

@@ -130,3 +130,22 @@ See [PART1_AUDIT.md](PART1_AUDIT.md) for the additional checks performed on the 
 
 ## Independent handoff validation
 After extracting the package or rerunning Part 1, run `python validate_handoff.py` from the project root. It checks the analysis plan, participant labels, array dimensions, units contract (stored as eeg_uV), timing, channel order and finite/nonflat signals. See `HANDOFF_VALIDATION.txt` for the packaged-data run and `METHODS_AND_DEFENSE.md` for methodological decisions and limitations.
+
+## Part 2 - Signal Processing and Engagement Index
+
+Part 2 is implemented in 02_Signal_Processing_Engagement_Index.ipynb.
+
+Run the notebook after completing Part 1, using the same project environment. No additional dependencies are required.
+
+The notebook estimates spectral power using a Hann-tapered FFT periodogram, calculates theta, alpha and beta band powers, and computes the engagement index for each participant in both conditions according to the predefined analysis plan.
+
+The implementation passed all 17 synthetic validation checks and includes an example power spectrum and sensitivity analyses.
+
+Outputs:
+- data/processed/part2/engagement_windows.csv: 792 window-level records.
+- data/processed/part2/engagement_participant_condition.csv: 72 participant-condition records.
+- data/processed/part2/engagement_paired.csv: 36 paired participant records, recommended as the input for Part 3.
+- data/processed/part2/: validation, sensitivity and methodological settings.
+- figures/part2/: example power spectrum.
+
+The primary analysis settings remain unchanged. Inferential statistics, group comparisons and evaluation are reserved for Parts 3 and 4.

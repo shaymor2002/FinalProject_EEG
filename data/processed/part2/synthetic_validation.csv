@@ -1,0 +1,18 @@
+test,passed,details
+Known theta frequency peak,True,expected 6 Hz; calculated 6.000 Hz
+Known alpha frequency peak,True,expected 10 Hz; calculated 10.000 Hz
+Known beta frequency peak,True,expected 17 Hz; calculated 17.000 Hz
+Known absolute band powers,True,expected [ 2.  8. 18.]; calculated [ 2.  8. 18.]
+Known engagement ratio,True,expected 1.8; calculated 1.800000
+Power scales with amplitude squared,True,
+Ratio invariant to common amplitude scaling,True,
+DC offset removed,True,
+Parseval (even length),True,time=28.00000000; frequency=28.00000000
+Parseval (odd length),True,time=28.00000001; frequency=28.00000001
+Boundary bin 4 Hz,True,"expected theta, alpha, beta = [1, 0, 0]"
+Boundary bin 8 Hz,True,"expected theta, alpha, beta = [0, 1, 0]"
+Boundary bin 13 Hz,True,"expected theta, alpha, beta = [0, 0, 1]"
+Boundary bin 22 Hz,True,"expected theta, alpha, beta = [0, 0, 0]"
+Sum channel powers BEFORE ratio,True,expected 0.750000; calculated 0.750000
+Aggregation differs from mean channel ratios,True,
+Zero denominator rejected,True,
