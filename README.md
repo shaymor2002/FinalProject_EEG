@@ -149,3 +149,20 @@ Outputs:
 - figures/part2/: example power spectrum.
 
 The primary analysis settings remain unchanged. Inferential statistics, group comparisons and evaluation are reserved for Parts 3 and 4.
+
+## Part 3 - Statistical Analysis and Visualization
+
+Part 3 is implemented in 03_Statistical_Analysis.ipynb. It reads the Part 2 output tables, so the large EEG arrays are not needed. Install the updated requirements.txt first (SciPy was added).
+
+The notebook compares the engagement index between rest and task (paired t-test) and between High and Low performers (Welch's t-test), and tests whether the change differs between the groups. It also checks the test assumptions and reports effect sizes, confidence intervals and rank-based tests.
+
+Main results:
+- The index was higher during the task: mean change 0.046, 95% CI [0.020, 0.071], p = 0.0008, d = 0.61.
+- No significant difference was found between the groups at rest (p = 0.964), during the task (p = 0.689), or in the change (p = 0.571). The Low group has only 10 participants, so a real difference cannot be ruled out.
+- Exploratory check: beta power did not increase. The index rose mainly because alpha power decreased the most. Rest was recorded with eyes closed, so the result is not proof of higher engagement.
+
+Outputs:
+- data/processed/part3/statistical_results.csv: the four main comparisons.
+- data/processed/part3/robustness.csv: the same tests under the Part 2 alternative settings.
+- data/processed/part3/band_changes.csv: change in theta, alpha and beta power.
+- figures/part3/: all figures; main_results.png is the summary figure.
