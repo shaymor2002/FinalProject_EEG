@@ -1,0 +1,9 @@
+check,passed
+"36 participants, one row each",True
+no missing index values,True
+26 High and 10 Low,True
+11 windows per participant and condition,True
+paired and long tables agree,True
+index = beta/(alpha+theta) in all 792 windows,True
+average of 11 windows = participant index,True
+Part 3 paired t-test reproduced,True

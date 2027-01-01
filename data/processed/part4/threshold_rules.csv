@@ -1,0 +1,4 @@
+rule,accuracy
+"Fixed threshold, chosen and tested on all (leaky)",0.6388888888888888
+"Fixed threshold, leave-one-participant-out",0.6388888888888888
+Own baseline: higher of the two recordings = task,0.75
