@@ -166,3 +166,23 @@ Outputs:
 - data/processed/part3/robustness.csv: the same tests under the Part 2 alternative settings.
 - data/processed/part3/band_changes.csv: change in theta, alpha and beta power.
 - figures/part3/: all figures; main_results.png is the summary figure.
+
+## Part 4 - Evaluation, Validation and Integration
+
+Part 4 is implemented in 04_Evaluation_and_Integration.ipynb. It reads the Part 2 and Part 3 output tables, so the large EEG arrays are not needed. It uses the same libraries as Part 3.
+
+The notebook first checks that the outputs of Parts 2 and 3 agree (8 integration checks, including recomputing the index in all 792 windows and reproducing the Part 3 t-test). It then evaluates how useful the index is: ROC-AUC with bootstrap confidence intervals, a threshold rule tested with leave-one-participant-out cross-validation to avoid information leakage, and a comparison with Pope et al. (1995).
+
+Main results:
+- Rest vs task, same participant: AUC = 0.75, 95% CI [0.61, 0.89]; the index rose in 27 of 36 participants.
+- Rest vs task, different participants: AUC = 0.61, 95% CI [0.54, 0.69]. Resting values vary more between people than the task changes them.
+- A fixed threshold classified 64% of recordings correctly, both with and without leave-one-participant-out validation. Comparing each person with their own resting value classified 75% correctly.
+- High vs low performers: AUC = 0.43–0.48; all confidence intervals include 0.5.
+- Exploratory band check: without alpha (beta/theta), the rise disappears (-3%, p = 0.67). The rise depends on the fall in alpha, which may reflect eyes-closed rest rather than engagement.
+
+Outputs:
+- data/processed/part4/integration_checks.csv: the 8 integration checks.
+- data/processed/part4/auc_results.csv: ROC-AUC values and confidence intervals.
+- data/processed/part4/threshold_rules.csv: accuracy of the threshold and own-baseline rules.
+- data/processed/part4/alternative_ratios.csv: the original index and two alternative ratios.
+- figures/part4/: ROC curves, participant plot and band/ratio figure.

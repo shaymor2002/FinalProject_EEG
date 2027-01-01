@@ -83,3 +83,13 @@ Claude (Anthropic) assisted by generating substantial portions of the code, figu
 Review and decisions: I requested a critical review of the completed analysis, after which explanations, a power simulation and simpler code were added. I also questioned the added literature references and decided to keep only the dataset source.
 
 Verification: with Claude's assistance, the t statistics were compared with manual formulas, the main results were recalculated from the 792 window-level records, and permutation tests led to the same conclusions. Beta power was found to decrease during the task, so the higher index was not interpreted as proof of engagement.
+
+## Part 4 - Evaluation, Validation and Integration
+
+I directed the work according to the group's plan: checking that the outputs of Parts 2 and 3 fit together, evaluating the index with ROC-AUC, preventing information leakage, comparing the two performance groups, comparing the results with the original paper, and writing the evaluation and conclusions. I went through the notebook one cell at a time and asked about the meaning of each test and figure before moving on.
+
+Claude (Anthropic) assisted in two ways. First, it explained the meaning of each test, figure and result in response to my guiding questions (for example, what ROC-AUC and a threshold mean, why the within-participant AUC is higher, and what a confidence interval that crosses zero shows). Explanations and figures were revised until they matched my understanding. Second, it generated substantial portions of the code, figures and explanatory text of the notebook, the Evaluation and Conclusions sections of the report, and this documentation.
+
+Review and decisions: I asked for an exact recalculation of the index from the 792 window-level records instead of an approximate check. I decided to remove permutation tests and keep only bootstrap confidence intervals, as in Part 3, to avoid adding another concept. I asked for clearer figures: participant labels, distinct colours and bar charts instead of a confidence-interval plot. I did not accept code only because it ran: I asked for a full review of whether each calculation is logical and fits the purpose of the evaluation.
+
+Verification: the review found a bug in the leave-one-participant-out accuracy (adding two numpy booleans gives True, not 2), which had lowered the accuracy to 0.50. After the fix the accuracy is 0.64, and a guard was added to the code. With Claude's assistance, the AUC values were recalculated independently with SciPy (Mann-Whitney U) and scikit-learn, and the threshold result was checked with different tie-breaking rules. The complete notebook was rerun locally in VS Code using Python 3.14, and all 8 integration checks passed.
