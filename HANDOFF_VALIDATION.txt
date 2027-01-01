@@ -5,4 +5,4 @@ PASS: eeg_task
 PASS: eeg_rest_middle_primary
 PASS: Part 1 handoff is ready for Part 2 (not a fresh EDF verification).
 
-Executed against the packaged arrays in the current review environment. Local Jupyter execution remains pending.
+Executed against the packaged arrays in the current review environment. The downstream notebooks (Part 2 onward) were later run locally from these arrays; see AI_USAGE.md.
