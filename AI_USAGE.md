@@ -73,3 +73,13 @@ The implementation followed the predefined Part 1 analysis plan. ChatGPT generat
 All 17 synthetic validation checks passed. The calculations were also independently checked against a reference PSD implementation. The complete notebook was rerun locally in VS Code using Python 3.12.10, and all 17 validation checks passed again. The final output contained 36 paired participant records.
 
 Part 2 does not perform inferential statistical tests, group comparisons, or classification.
+
+## Part 3 - Statistical Analysis and Visualization
+
+I directed the work according to the group's plan: comparing rest and task, comparing the performance groups, comparing the change between them, checking assumptions, estimating effect sizes, creating figures and interpreting the results. I chose to work one section at a time, and questioned the code and the meaning of the statistical results before moving on.
+
+Claude (Anthropic) assisted by generating substantial portions of the code, figures and explanatory text, and by suggesting suitable statistical tests.
+
+Review and decisions: I requested a critical review of the completed analysis, after which explanations, a power simulation and simpler code were added. I also questioned the added literature references and decided to keep only the dataset source.
+
+Verification: with Claude's assistance, the t statistics were compared with manual formulas, the main results were recalculated from the 792 window-level records, and permutation tests led to the same conclusions. Beta power was found to decrease during the task, so the higher index was not interpreted as proof of engagement.
